@@ -40,12 +40,10 @@ label{font-size:13px;color:#c9c1d9}
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">GAME<span>STATION</span> <small style="font-size:12px;color:#aaa">ADMIN</small></div>
  <button class="btn secondary hidden" id="logout" onclick="logout()">Çıxış</button>
 </header>
-
 <main>
 <section id="login" class="card" style="max-width:450px;margin:55px auto">
  <h1>Admin giriş</h1>
@@ -58,15 +56,12 @@ label{font-size:13px;color:#c9c1d9}
  <button class="btn secondary" style="width:100%;margin-top:10px" onclick="loginGoogle()">Google ilə daxil ol</button>
  <div id="loginMessage" class="status hidden"></div>
 </section>
-
 <section id="dashboard" class="hidden">
  <h1>İdarəetmə paneli</h1>
  <p class="muted">Oyun kataloqunu idarə et.</p>
-
  <div class="card">
   <h2 id="formTitle">Yeni oyun əlavə et</h2>
   <form id="gameForm">
-
    <div class="grid">
     <div>
      <label>Oyun adı</label>
@@ -75,11 +70,7 @@ label{font-size:13px;color:#c9c1d9}
     <div>
      <label>Kateqoriya</label>
      <select id="category">
-      <option>Action</option>
-      <option>Adventure</option>
-      <option>Sports</option>
-      <option>Racing</option>
-      <option>Other</option>
+      <option>Action</option><option>Adventure</option><option>Sports</option><option>Racing</option><option>Other</option>
      </select>
     </div>
     <div>
@@ -91,14 +82,11 @@ label{font-size:13px;color:#c9c1d9}
      <input id="discount" type="number" min="0" max="100" step="1" value="0">
     </div>
    </div>
-
    <label>Cover şəkilinin URL-si</label>
    <input id="imageUrl" type="url" required placeholder="https://example.com/game-cover.jpg">
    <img id="preview" class="preview hidden" alt="Şəkil önizləməsi">
-
    <label>Oyun haqqında məlumat</label>
    <textarea id="description" maxlength="1500" placeholder="Oyunun qısa təsviri..."></textarea>
-
    <div class="grid">
     <div>
      <label>Oyunun çıxış tarixi</label>
@@ -109,15 +97,12 @@ label{font-size:13px;color:#c9c1d9}
      <input id="releaseTime" type="time">
     </div>
    </div>
-
    <p class="muted">Tarix və saatı bilmirsənsə, boş saxlaya bilərsən.</p>
-
    <button class="btn" id="saveBtn" type="submit">Oyunu əlavə et</button>
    <button class="btn secondary hidden" type="button" id="cancelBtn" onclick="resetForm()">Ləğv et</button>
    <div id="formMessage" class="status hidden"></div>
   </form>
  </div>
-
  <div class="card">
   <h2>Store oyunları</h2>
   <p class="muted" id="gameCount">Oyunlar yüklənir...</p>
@@ -125,15 +110,12 @@ label{font-size:13px;color:#c9c1d9}
  </div>
 </section>
 </main>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
 import {
  getAuth,GoogleAuthProvider,signInWithPopup,
  signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
 import {
  getFirestore,collection,addDoc,getDocs,deleteDoc,
  doc,updateDoc
@@ -148,16 +130,13 @@ const firebaseConfig={
  appId:"1:31976864673:web:4c71627d01a7f76f13a9e0",
  measurementId:"G-VKE3SYT2JB"
 };
-
 const ADMIN_UID="ht3bYqcKd4Y2k7kuQzUjYIQqMtk2";
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const provider=new GoogleAuthProvider();
-
 let editingId=null;
 let games=[];
-
 const $=id=>document.getElementById(id);
 
 function message(id,text,type=""){
@@ -166,23 +145,14 @@ function message(id,text,type=""){
  el.classList.remove("hidden","error","success");
  if(type)el.classList.add(type);
 }
-
 window.loginEmail=async()=>{
- try{
-  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
- }catch(e){
-  message("loginMessage","Giriş xətası: "+e.code,"error");
- }
+ try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}
+ catch(e){message("loginMessage","Giriş xətası: "+e.code,"error");}
 };
-
 window.loginGoogle=async()=>{
- try{
-  await signInWithPopup(auth,provider);
- }catch(e){
-  message("loginMessage","Google xətası: "+e.code,"error");
- }
+ try{await signInWithPopup(auth,provider);}
+ catch(e){message("loginMessage","Google xətası: "+e.code,"error");}
 };
-
 window.logout=()=>signOut(auth);
 
 onAuthStateChanged(auth,async user=>{
@@ -192,7 +162,6 @@ onAuthStateChanged(auth,async user=>{
   $("logout").classList.add("hidden");
   return;
  }
-
  if(user.uid!==ADMIN_UID){
   $("login").classList.remove("hidden");
   $("dashboard").classList.add("hidden");
@@ -200,7 +169,6 @@ onAuthStateChanged(auth,async user=>{
   await signOut(auth);
   return;
  }
-
  $("login").classList.add("hidden");
  $("dashboard").classList.remove("hidden");
  $("logout").classList.remove("hidden");
@@ -212,61 +180,42 @@ async function loadGames(){
   const snap=await getDocs(collection(db,"games"));
   games=snap.docs.map(d=>({id:d.id,...d.data()}));
   renderGames();
- }catch(e){
-  message("gameCount","Oyunları yükləmək olmadı: "+e.code,"error");
- }
+ }catch(e){message("gameCount","Oyunları yükləmək olmadı: "+e.code,"error");}
 }
 
 function renderGames(){
  $("gameCount").textContent="Cəmi "+games.length+" oyun";
  const container=$("games");
  container.replaceChildren();
-
- if(!games.length){
-  container.textContent="Hələ oyun əlavə edilməyib.";
-  return;
- }
-
+ if(!games.length){container.textContent="Hələ oyun əlavə edilməyib.";return;}
  games.forEach(g=>{
   const card=document.createElement("article");
   card.className="game";
-
   const img=document.createElement("img");
   img.src=g.imageUrl||"";
   img.alt=g.title||"Game";
   img.onerror=()=>img.style.opacity=".2";
-
   const info=document.createElement("div");
   info.className="game-info";
-
   const name=document.createElement("h3");
   name.textContent=g.title||"Adsız oyun";
-
   const detail=document.createElement("p");
   detail.className="muted";
   detail.textContent=(g.category||"Other")+" · $"+Number(g.price||0).toFixed(2)+" · "+Number(g.discount||0)+"% endirim";
-
   const release=document.createElement("p");
   release.className="muted";
-  if(g.releaseDate&&g.releaseTime){
-   release.textContent="Çıxış: "+g.releaseDate+" · "+g.releaseTime;
-  }else{
-   release.textContent="Çıxış tarixi qeyd edilməyib";
-  }
-
+  if(g.releaseDate&&g.releaseTime)release.textContent="Çıxış: "+g.releaseDate+" · "+g.releaseTime;
+  else release.textContent="Çıxış tarixi qeyd edilməyib";
   const actions=document.createElement("div");
   actions.className="actions";
-
   const edit=document.createElement("button");
   edit.className="btn secondary";
   edit.textContent="Redaktə";
   edit.onclick=()=>editGame(g.id);
-
   const remove=document.createElement("button");
   remove.className="btn danger";
   remove.textContent="Sil";
   remove.onclick=()=>removeGame(g.id);
-
   actions.append(edit,remove);
   info.append(name,detail,release,actions);
   card.append(img,info);
@@ -283,50 +232,35 @@ $("imageUrl").addEventListener("input",()=>{
   img.src=parsed.href;
   img.classList.remove("hidden");
   img.onerror=()=>img.classList.add("hidden");
- }catch{
-  img.classList.add("hidden");
- }
+ }catch{img.classList.add("hidden");}
 });
 
 $("gameForm").addEventListener("submit",async e=>{
  e.preventDefault();
-
  const title=$("title").value.trim();
  const price=Number($("price").value);
  const discount=Number($("discount").value);
  const imageUrl=$("imageUrl").value.trim();
  const releaseDate=$("releaseDate").value;
  const releaseTime=$("releaseTime").value;
-
  if(!title||!imageUrl||!Number.isFinite(price)||price<0||!Number.isFinite(discount)||discount<0||discount>100){
-  message("formMessage","Məlumatları düzgün daxil et.","error");
-  return;
+  message("formMessage","Məlumatları düzgün daxil et.","error");return;
  }
-
  if(Boolean(releaseDate)!==Boolean(releaseTime)){
-  message("formMessage","Çıxış tarixi və saatını birlikdə daxil et.","error");
-  return;
+  message("formMessage","Çıxış tarixi və saatını birlikdə daxil et.","error");return;
  }
-
  try{
   const parsed=new URL(imageUrl);
   if(!["https:","http:"].includes(parsed.protocol))throw Error();
- }catch{
-  message("formMessage","Şəkil URL-si düzgün deyil.","error");
-  return;
- }
-
+ }catch{message("formMessage","Şəkil URL-si düzgün deyil.","error");return;}
  let releaseAt=null;
-
  if(releaseDate&&releaseTime){
   const date=new Date(releaseDate+"T"+releaseTime);
   if(Number.isNaN(date.getTime())){
-   message("formMessage","Tarix və saat düzgün deyil.","error");
-   return;
+   message("formMessage","Tarix və saat düzgün deyil.","error");return;
   }
   releaseAt=date.toISOString();
  }
-
  const data={
   title,
   category:$("category").value,
@@ -339,9 +273,7 @@ $("gameForm").addEventListener("submit",async e=>{
   releaseAt,
   updatedAt:new Date().toISOString()
  };
-
  $("saveBtn").disabled=true;
-
  try{
   if(editingId){
    await updateDoc(doc(db,"games",editingId),data);
@@ -351,21 +283,15 @@ $("gameForm").addEventListener("submit",async e=>{
    await addDoc(collection(db,"games"),data);
    message("formMessage","Oyun Store-a əlavə edildi.","success");
   }
-
   resetForm();
   await loadGames();
-
- }catch(e){
-  message("formMessage","Əməliyyat alınmadı: "+e.code,"error");
- }finally{
-  $("saveBtn").disabled=false;
- }
+ }catch(e){message("formMessage","Əməliyyat alınmadı: "+e.code,"error");}
+ finally{$("saveBtn").disabled=false;}
 });
 
 function editGame(id){
  const g=games.find(x=>x.id===id);
  if(!g)return;
-
  editingId=id;
  $("title").value=g.title||"";
  $("category").value=g.category||"Other";
@@ -375,14 +301,12 @@ function editGame(id){
  $("description").value=g.description||"";
  $("releaseDate").value=g.releaseDate||"";
  $("releaseTime").value=g.releaseTime||"";
-
  $("imageUrl").dispatchEvent(new Event("input"));
  $("formTitle").textContent="Oyunu redaktə et";
  $("saveBtn").textContent="Dəyişiklikləri saxla";
  $("cancelBtn").classList.remove("hidden");
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
 window.resetForm=()=>{
  editingId=null;
  $("gameForm").reset();
@@ -393,15 +317,10 @@ window.resetForm=()=>{
  $("cancelBtn").classList.add("hidden");
  $("formMessage").classList.add("hidden");
 };
-
 async function removeGame(id){
  if(!confirm("Bu oyunu Store-dan silmək istəyirsən?"))return;
- try{
-  await deleteDoc(doc(db,"games",id));
-  await loadGames();
- }catch(e){
-  alert("Silinmə xətası: "+e.code);
- }
+ try{await deleteDoc(doc(db,"games",id));await loadGames();}
+ catch(e){alert("Silinmə xətası: "+e.code);}
 }
 </script>
 </body>
