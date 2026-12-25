@@ -40,6 +40,7 @@ label{font-size:13px;color:#c9c1d9}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">GAME<span>STATION</span> <small style="font-size:12px;color:#aaa">ADMIN</small></div>
  <button class="btn secondary hidden" id="logout" onclick="logout()">Çıxış</button>
@@ -61,9 +62,11 @@ label{font-size:13px;color:#c9c1d9}
 <section id="dashboard" class="hidden">
  <h1>İdarəetmə paneli</h1>
  <p class="muted">Oyun kataloqunu idarə et.</p>
+
  <div class="card">
   <h2 id="formTitle">Yeni oyun əlavə et</h2>
   <form id="gameForm">
+
    <div class="grid">
     <div>
      <label>Oyun adı</label>
@@ -88,11 +91,27 @@ label{font-size:13px;color:#c9c1d9}
      <input id="discount" type="number" min="0" max="100" step="1" value="0">
     </div>
    </div>
+
    <label>Cover şəkilinin URL-si</label>
    <input id="imageUrl" type="url" required placeholder="https://example.com/game-cover.jpg">
    <img id="preview" class="preview hidden" alt="Şəkil önizləməsi">
+
    <label>Oyun haqqında məlumat</label>
    <textarea id="description" maxlength="1500" placeholder="Oyunun qısa təsviri..."></textarea>
+
+   <div class="grid">
+    <div>
+     <label>Oyunun çıxış tarixi</label>
+     <input id="releaseDate" type="date">
+    </div>
+    <div>
+     <label>Oyunun çıxış saatı</label>
+     <input id="releaseTime" type="time">
+    </div>
+   </div>
+
+   <p class="muted">Tarix və saatı bilmirsənsə, boş saxlaya bilərsən.</p>
+
    <button class="btn" id="saveBtn" type="submit">Oyunu əlavə et</button>
    <button class="btn secondary hidden" type="button" id="cancelBtn" onclick="resetForm()">Ləğv et</button>
    <div id="formMessage" class="status hidden"></div>
@@ -109,10 +128,12 @@ label{font-size:13px;color:#c9c1d9}
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
 import {
  getAuth,GoogleAuthProvider,signInWithPopup,
  signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
 import {
  getFirestore,collection,addDoc,getDocs,deleteDoc,
  doc,updateDoc
@@ -149,13 +170,17 @@ function message(id,text,type=""){
 window.loginEmail=async()=>{
  try{
   await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
- }catch(e){message("loginMessage","Giriş xətası: "+e.code,"error")}
+ }catch(e){
+  message("loginMessage","Giriş xətası: "+e.code,"error");
+ }
 };
 
 window.loginGoogle=async()=>{
  try{
   await signInWithPopup(auth,provider);
- }catch(e){message("loginMessage","Google xətası: "+e.code,"error")}
+ }catch(e){
+  message("loginMessage","Google xətası: "+e.code,"error");
+ }
 };
 
 window.logout=()=>signOut(auth);
@@ -205,6 +230,7 @@ function renderGames(){
  games.forEach(g=>{
   const card=document.createElement("article");
   card.className="game";
+
   const img=document.createElement("img");
   img.src=g.imageUrl||"";
   img.alt=g.title||"Game";
@@ -220,6 +246,14 @@ function renderGames(){
   detail.className="muted";
   detail.textContent=(g.category||"Other")+" · $"+Number(g.price||0).toFixed(2)+" · "+Number(g.discount||0)+"% endirim";
 
+  const release=document.createElement("p");
+  release.className="muted";
+  if(g.releaseDate&&g.releaseTime){
+   release.textContent="Çıxış: "+g.releaseDate+" · "+g.releaseTime;
+  }else{
+   release.textContent="Çıxış tarixi qeyd edilməyib";
+  }
+
   const actions=document.createElement("div");
   actions.className="actions";
 
@@ -234,7 +268,7 @@ function renderGames(){
   remove.onclick=()=>removeGame(g.id);
 
   actions.append(edit,remove);
-  info.append(name,detail,actions);
+  info.append(name,detail,release,actions);
   card.append(img,info);
   container.append(card);
  });
@@ -256,13 +290,21 @@ $("imageUrl").addEventListener("input",()=>{
 
 $("gameForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  const title=$("title").value.trim();
  const price=Number($("price").value);
  const discount=Number($("discount").value);
  const imageUrl=$("imageUrl").value.trim();
+ const releaseDate=$("releaseDate").value;
+ const releaseTime=$("releaseTime").value;
 
  if(!title||!imageUrl||!Number.isFinite(price)||price<0||!Number.isFinite(discount)||discount<0||discount>100){
   message("formMessage","Məlumatları düzgün daxil et.","error");
+  return;
+ }
+
+ if(Boolean(releaseDate)!==Boolean(releaseTime)){
+  message("formMessage","Çıxış tarixi və saatını birlikdə daxil et.","error");
   return;
  }
 
@@ -274,6 +316,17 @@ $("gameForm").addEventListener("submit",async e=>{
   return;
  }
 
+ let releaseAt=null;
+
+ if(releaseDate&&releaseTime){
+  const date=new Date(releaseDate+"T"+releaseTime);
+  if(Number.isNaN(date.getTime())){
+   message("formMessage","Tarix və saat düzgün deyil.","error");
+   return;
+  }
+  releaseAt=date.toISOString();
+ }
+
  const data={
   title,
   category:$("category").value,
@@ -281,10 +334,14 @@ $("gameForm").addEventListener("submit",async e=>{
   discount,
   imageUrl,
   description:$("description").value.trim(),
+  releaseDate:releaseDate||"",
+  releaseTime:releaseTime||"",
+  releaseAt,
   updatedAt:new Date().toISOString()
  };
 
  $("saveBtn").disabled=true;
+
  try{
   if(editingId){
    await updateDoc(doc(db,"games",editingId),data);
@@ -294,8 +351,10 @@ $("gameForm").addEventListener("submit",async e=>{
    await addDoc(collection(db,"games"),data);
    message("formMessage","Oyun Store-a əlavə edildi.","success");
   }
+
   resetForm();
   await loadGames();
+
  }catch(e){
   message("formMessage","Əməliyyat alınmadı: "+e.code,"error");
  }finally{
@@ -306,6 +365,7 @@ $("gameForm").addEventListener("submit",async e=>{
 function editGame(id){
  const g=games.find(x=>x.id===id);
  if(!g)return;
+
  editingId=id;
  $("title").value=g.title||"";
  $("category").value=g.category||"Other";
@@ -313,6 +373,9 @@ function editGame(id){
  $("discount").value=g.discount??0;
  $("imageUrl").value=g.imageUrl||"";
  $("description").value=g.description||"";
+ $("releaseDate").value=g.releaseDate||"";
+ $("releaseTime").value=g.releaseTime||"";
+
  $("imageUrl").dispatchEvent(new Event("input"));
  $("formTitle").textContent="Oyunu redaktə et";
  $("saveBtn").textContent="Dəyişiklikləri saxla";
@@ -340,8 +403,6 @@ async function removeGame(id){
   alert("Silinmə xətası: "+e.code);
  }
 }
-
 </script>
 </body>
 </html>
-
