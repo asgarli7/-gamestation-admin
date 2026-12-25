@@ -7,36 +7,33 @@
 <title>GameStation Admin</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0913;color:#f5f1ff;font-family:Arial,sans-serif}
+body{margin:0;background:#0b0913;color:#f5f1ff;font-family:Arial}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
-header{height:70px;background:#151122;border-bottom:1px solid #302641;padding:0 25px;display:flex;align-items:center;justify-content:space-between}
+header{height:70px;background:#151122;padding:0 25px;display:flex;align-items:center;justify-content:space-between}
 .logo{font-size:23px;font-weight:900}.logo span{color:#a77aff}
 main{max-width:1100px;margin:35px auto;padding:0 20px}
 .card{background:#171426;border:1px solid #332b47;border-radius:16px;padding:23px;margin-bottom:22px}
 h1{font-size:27px}h2{font-size:20px;margin-top:0}
 .muted{color:#aaa2ba;font-size:14px}
-input,textarea,select{width:100%;padding:13px;margin:7px 0 15px;background:#0e0c18;color:white;border:1px solid #39334c;border-radius:9px;outline:none}
-textarea{min-height:85px;resize:vertical}
-input:focus,textarea:focus,select:focus{border-color:#9867ff}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 15px;background:#0e0c18;color:white;border:1px solid #39334c;border-radius:9px}
+textarea{min-height:85px}
 label{font-size:13px;color:#c9c1d9}
 .btn{background:#8050ed;color:white;padding:12px 17px;border-radius:9px;font-weight:bold}
-.btn.secondary{background:#302841}
-.btn.danger{background:#9b3549}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#302841}
+.danger{background:#9b3549}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
-.preview{width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:#292438;display:block;margin:5px 0 15px}
+.preview{width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
 .game-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
 .game{background:#211c30;border-radius:12px;overflow:hidden;border:1px solid #39304e}
-.game img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.game img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .game-info{padding:13px}
-.game-info h3{margin:0 0 8px}
 .actions{display:flex;gap:8px;margin-top:12px}
-.actions button{flex:1;padding:9px 5px;border-radius:7px;color:white}
-.status{padding:12px;border-radius:9px;background:#252039;color:#cfc3ec;margin:12px 0;font-size:14px;overflow-wrap:anywhere}
+.actions button{flex:1;padding:9px;color:white;border-radius:7px}
+.status{padding:12px;border-radius:9px;background:#252039;margin:12px 0;font-size:14px}
 .error{color:#ff919d}.success{color:#8ee2b0}
-@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:0 12px}header{padding:0 15px}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:0 12px}}
 </style>
 </head>
 <body>
@@ -63,39 +60,22 @@ label{font-size:13px;color:#c9c1d9}
   <h2 id="formTitle">Yeni oyun əlavə et</h2>
   <form id="gameForm">
    <div class="grid">
-    <div>
-     <label>Oyun adı</label>
-     <input id="title" required maxlength="100" placeholder="Məsələn: Minecraft">
-    </div>
+    <div><label>Oyun adı</label><input id="title" required maxlength="100" placeholder="Məsələn: Minecraft"></div>
     <div>
      <label>Kateqoriya</label>
-     <select id="category">
-      <option>Action</option><option>Adventure</option><option>Sports</option><option>Racing</option><option>Other</option>
-     </select>
+     <select id="category"><option>Action</option><option>Adventure</option><option>Sports</option><option>Racing</option><option>Other</option></select>
     </div>
-    <div>
-     <label>Qiymət ($)</label>
-     <input id="price" type="number" min="0" step="0.01" required placeholder="19.99">
-    </div>
-    <div>
-     <label>Endirim (%)</label>
-     <input id="discount" type="number" min="0" max="100" step="1" value="0">
-    </div>
+    <div><label>Qiymət ($)</label><input id="price" type="number" min="0" step="0.01" required></div>
+    <div><label>Endirim (%)</label><input id="discount" type="number" min="0" max="100" value="0"></div>
    </div>
    <label>Cover şəkilinin URL-si</label>
    <input id="imageUrl" type="url" required placeholder="https://example.com/game-cover.jpg">
    <img id="preview" class="preview hidden" alt="Şəkil önizləməsi">
    <label>Oyun haqqında məlumat</label>
-   <textarea id="description" maxlength="1500" placeholder="Oyunun qısa təsviri..."></textarea>
+   <textarea id="description" maxlength="1500"></textarea>
    <div class="grid">
-    <div>
-     <label>Oyunun çıxış tarixi</label>
-     <input id="releaseDate" type="date">
-    </div>
-    <div>
-     <label>Oyunun çıxış saatı</label>
-     <input id="releaseTime" type="time">
-    </div>
+    <div><label>Oyunun çıxış tarixi</label><input id="releaseDate" type="date"></div>
+    <div><label>Oyunun çıxış saatı</label><input id="releaseTime" type="time"></div>
    </div>
    <p class="muted">Tarix və saatı bilmirsənsə, boş saxlaya bilərsən.</p>
    <button class="btn" id="saveBtn" type="submit">Oyunu əlavə et</button>
@@ -112,14 +92,8 @@ label{font-size:13px;color:#c9c1d9}
 </main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {
- getAuth,GoogleAuthProvider,signInWithPopup,
- signInWithEmailAndPassword,onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {
- getFirestore,collection,addDoc,getDocs,deleteDoc,
- doc,updateDoc
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc,updateDoc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyAQCWw0CvjqlEa1VeAhGG4n7VjSa6tb42Q",
@@ -131,18 +105,12 @@ const firebaseConfig={
  measurementId:"G-VKE3SYT2JB"
 };
 const ADMIN_UID="ht3bYqcKd4Y2k7kuQzUjYIQqMtk2";
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const provider=new GoogleAuthProvider();
-let editingId=null;
-let games=[];
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),provider=new GoogleAuthProvider();
+let editingId=null,games=[];
 const $=id=>document.getElementById(id);
 
 function message(id,text,type=""){
- const el=$(id);
- el.textContent=text;
- el.classList.remove("hidden","error","success");
+ const el=$(id);el.textContent=text;el.classList.remove("hidden","error","success");
  if(type)el.classList.add(type);
 }
 window.loginEmail=async()=>{
@@ -157,92 +125,54 @@ window.logout=()=>signOut(auth);
 
 onAuthStateChanged(auth,async user=>{
  if(!user){
-  $("login").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
-  $("logout").classList.add("hidden");
-  return;
+  $("login").classList.remove("hidden");$("dashboard").classList.add("hidden");$("logout").classList.add("hidden");return;
  }
  if(user.uid!==ADMIN_UID){
-  $("login").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
+  $("login").classList.remove("hidden");$("dashboard").classList.add("hidden");
   message("loginMessage","Bu hesabın Admin icazəsi yoxdur.","error");
-  await signOut(auth);
-  return;
+  await signOut(auth);return;
  }
- $("login").classList.add("hidden");
- $("dashboard").classList.remove("hidden");
- $("logout").classList.remove("hidden");
+ $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");
  await loadGames();
 });
 
 async function loadGames(){
  try{
   const snap=await getDocs(collection(db,"games"));
-  games=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderGames();
+  games=snap.docs.map(d=>({id:d.id,...d.data()}));renderGames();
  }catch(e){message("gameCount","Oyunları yükləmək olmadı: "+e.code,"error");}
 }
-
 function renderGames(){
  $("gameCount").textContent="Cəmi "+games.length+" oyun";
- const container=$("games");
- container.replaceChildren();
+ const container=$("games");container.replaceChildren();
  if(!games.length){container.textContent="Hələ oyun əlavə edilməyib.";return;}
  games.forEach(g=>{
-  const card=document.createElement("article");
-  card.className="game";
-  const img=document.createElement("img");
-  img.src=g.imageUrl||"";
-  img.alt=g.title||"Game";
-  img.onerror=()=>img.style.opacity=".2";
-  const info=document.createElement("div");
-  info.className="game-info";
-  const name=document.createElement("h3");
-  name.textContent=g.title||"Adsız oyun";
-  const detail=document.createElement("p");
-  detail.className="muted";
+  const card=document.createElement("article");card.className="game";
+  const img=document.createElement("img");img.src=g.imageUrl||"";img.alt=g.title||"Game";
+  const info=document.createElement("div");info.className="game-info";
+  const name=document.createElement("h3");name.textContent=g.title||"Adsız oyun";
+  const detail=document.createElement("p");detail.className="muted";
   detail.textContent=(g.category||"Other")+" · $"+Number(g.price||0).toFixed(2)+" · "+Number(g.discount||0)+"% endirim";
-  const release=document.createElement("p");
-  release.className="muted";
-  if(g.releaseDate&&g.releaseTime)release.textContent="Çıxış: "+g.releaseDate+" · "+g.releaseTime;
-  else release.textContent="Çıxış tarixi qeyd edilməyib";
-  const actions=document.createElement("div");
-  actions.className="actions";
-  const edit=document.createElement("button");
-  edit.className="btn secondary";
-  edit.textContent="Redaktə";
-  edit.onclick=()=>editGame(g.id);
-  const remove=document.createElement("button");
-  remove.className="btn danger";
-  remove.textContent="Sil";
-  remove.onclick=()=>removeGame(g.id);
-  actions.append(edit,remove);
-  info.append(name,detail,release,actions);
-  card.append(img,info);
-  container.append(card);
+  const release=document.createElement("p");release.className="muted";
+  release.textContent=g.releaseDate&&g.releaseTime?"Çıxış: "+g.releaseDate+" · "+g.releaseTime:"Çıxış tarixi qeyd edilməyib";
+  const actions=document.createElement("div");actions.className="actions";
+  const edit=document.createElement("button");edit.className="btn secondary";edit.textContent="Redaktə";edit.onclick=()=>editGame(g.id);
+  const remove=document.createElement("button");remove.className="btn danger";remove.textContent="Sil";remove.onclick=()=>removeGame(g.id);
+  actions.append(edit,remove);info.append(name,detail,release,actions);card.append(img,info);container.append(card);
  });
 }
-
 $("imageUrl").addEventListener("input",()=>{
- const url=$("imageUrl").value.trim();
- const img=$("preview");
+ const url=$("imageUrl").value.trim(),img=$("preview");
  try{
   const parsed=new URL(url);
   if(!["https:","http:"].includes(parsed.protocol))throw Error();
-  img.src=parsed.href;
-  img.classList.remove("hidden");
-  img.onerror=()=>img.classList.add("hidden");
+  img.src=parsed.href;img.classList.remove("hidden");img.onerror=()=>img.classList.add("hidden");
  }catch{img.classList.add("hidden");}
 });
-
 $("gameForm").addEventListener("submit",async e=>{
  e.preventDefault();
- const title=$("title").value.trim();
- const price=Number($("price").value);
- const discount=Number($("discount").value);
- const imageUrl=$("imageUrl").value.trim();
- const releaseDate=$("releaseDate").value;
- const releaseTime=$("releaseTime").value;
+ const title=$("title").value.trim(),price=Number($("price").value),discount=Number($("discount").value);
+ const imageUrl=$("imageUrl").value.trim(),releaseDate=$("releaseDate").value,releaseTime=$("releaseTime").value;
  if(!title||!imageUrl||!Number.isFinite(price)||price<0||!Number.isFinite(discount)||discount<0||discount>100){
   message("formMessage","Məlumatları düzgün daxil et.","error");return;
  }
@@ -250,27 +180,18 @@ $("gameForm").addEventListener("submit",async e=>{
   message("formMessage","Çıxış tarixi və saatını birlikdə daxil et.","error");return;
  }
  try{
-  const parsed=new URL(imageUrl);
-  if(!["https:","http:"].includes(parsed.protocol))throw Error();
+  const u=new URL(imageUrl);if(!["https:","http:"].includes(u.protocol))throw Error();
  }catch{message("formMessage","Şəkil URL-si düzgün deyil.","error");return;}
  let releaseAt=null;
  if(releaseDate&&releaseTime){
   const date=new Date(releaseDate+"T"+releaseTime);
-  if(Number.isNaN(date.getTime())){
-   message("formMessage","Tarix və saat düzgün deyil.","error");return;
-  }
+  if(Number.isNaN(date.getTime())){message("formMessage","Tarix və saat düzgün deyil.","error");return;}
   releaseAt=date.toISOString();
  }
  const data={
-  title,
-  category:$("category").value,
-  price,
-  discount,
-  imageUrl,
+  title,category:$("category").value,price,discount,imageUrl,
   description:$("description").value.trim(),
-  releaseDate:releaseDate||"",
-  releaseTime:releaseTime||"",
-  releaseAt,
+  releaseDate:releaseDate||"",releaseTime:releaseTime||"",releaseAt,
   updatedAt:new Date().toISOString()
  };
  $("saveBtn").disabled=true;
@@ -283,38 +204,26 @@ $("gameForm").addEventListener("submit",async e=>{
    await addDoc(collection(db,"games"),data);
    message("formMessage","Oyun Store-a əlavə edildi.","success");
   }
-  resetForm();
-  await loadGames();
+  resetForm();await loadGames();
  }catch(e){message("formMessage","Əməliyyat alınmadı: "+e.code,"error");}
  finally{$("saveBtn").disabled=false;}
 });
-
 function editGame(id){
- const g=games.find(x=>x.id===id);
- if(!g)return;
+ const g=games.find(x=>x.id===id);if(!g)return;
  editingId=id;
- $("title").value=g.title||"";
- $("category").value=g.category||"Other";
- $("price").value=g.price??0;
- $("discount").value=g.discount??0;
- $("imageUrl").value=g.imageUrl||"";
- $("description").value=g.description||"";
- $("releaseDate").value=g.releaseDate||"";
- $("releaseTime").value=g.releaseTime||"";
+ $("title").value=g.title||"";$("category").value=g.category||"Other";
+ $("price").value=g.price??0;$("discount").value=g.discount??0;
+ $("imageUrl").value=g.imageUrl||"";$("description").value=g.description||"";
+ $("releaseDate").value=g.releaseDate||"";$("releaseTime").value=g.releaseTime||"";
  $("imageUrl").dispatchEvent(new Event("input"));
  $("formTitle").textContent="Oyunu redaktə et";
  $("saveBtn").textContent="Dəyişiklikləri saxla";
- $("cancelBtn").classList.remove("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
+ $("cancelBtn").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
 }
 window.resetForm=()=>{
- editingId=null;
- $("gameForm").reset();
- $("discount").value=0;
- $("preview").classList.add("hidden");
- $("formTitle").textContent="Yeni oyun əlavə et";
- $("saveBtn").textContent="Oyunu əlavə et";
- $("cancelBtn").classList.add("hidden");
+ editingId=null;$("gameForm").reset();$("discount").value=0;
+ $("preview").classList.add("hidden");$("formTitle").textContent="Yeni oyun əlavə et";
+ $("saveBtn").textContent="Oyunu əlavə et";$("cancelBtn").classList.add("hidden");
  $("formMessage").classList.add("hidden");
 };
 async function removeGame(id){
